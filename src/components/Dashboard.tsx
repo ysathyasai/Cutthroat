@@ -38,6 +38,7 @@ function ConnectedDashboard({ wallet, className }: {
   const request = useRef(0);
   const current = snapshot?.wallet === wallet ? snapshot : undefined;
   const { assets = [], loading = true, error = '' } = current ?? {};
+  const tokens = assets.filter(asset => asset.unit !== 'lovelace');
 
   const getAssets = useCallback(async () => {
     const id = ++request.current;
@@ -105,13 +106,13 @@ function ConnectedDashboard({ wallet, className }: {
         )}
 
         <div className="bg-gray-50 rounded-lg p-4">
-          {assets.length === 0 ? (
-            <p className="text-gray-600 text-center">No assets found</p>
+          {tokens.length === 0 ? (
+            <p className="text-gray-600 text-center">
+              {loading ? 'Loading assets…' : error ? 'Asset list unavailable' : 'No tokens found'}
+            </p>
           ) : (
             <div className="space-y-2">
-              {assets
-                .filter((asset) => asset.unit !== 'lovelace')
-                .map((asset) => (
+              {tokens.map((asset) => (
                   <div
                     key={asset.unit}
                     className="flex justify-between items-center p-3 bg-white rounded border"
@@ -145,8 +146,8 @@ function ConnectedDashboard({ wallet, className }: {
             <span className="text-green-600">Connected</span>
           </p>
           <p>
-            <span className="font-medium">Total Assets:</span>{' '}
-            {assets.length}
+            <span className="font-medium">Tokens shown:</span>{' '}
+            {tokens.length}
           </p>
         </div>
       </div>
