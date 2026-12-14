@@ -103,6 +103,7 @@ export default function Updates({ className = '' }: UpdatesProps) {
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', {
+      timeZone: 'UTC',
       year: 'numeric',
       month: 'long',
       day: 'numeric'
@@ -147,9 +148,9 @@ export default function Updates({ className = '' }: UpdatesProps) {
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm text-gray-500">
+                    <time dateTime={update.date} className="block text-sm text-gray-500">
                       {formatDate(update.date)}
-                    </p>
+                    </time>
                     <p className="text-xs text-gray-400">
                       by {update.author}
                     </p>
