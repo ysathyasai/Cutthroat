@@ -101,7 +101,14 @@ export default function Campaigns({ className = '' }: CampaignsProps) {
                     <span>Progress</span>
                     <span>{getProgressPercentage(campaign.currentAmount, campaign.targetAmount).toFixed(1)}%</span>
                   </div>
-                  <div className="w-full bg-gray-200 rounded-full h-2">
+                  <div
+                    role="progressbar"
+                    aria-label={`${campaign.title} sample funding progress`}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Number(getProgressPercentage(campaign.currentAmount, campaign.targetAmount).toFixed(1))}
+                    className="w-full bg-gray-200 rounded-full h-2"
+                  >
                     <div
                       className="bg-blue-600 h-2 rounded-full transition-all duration-300"
                       style={{
