@@ -31,7 +31,7 @@ export default function Navigation({ className = '' }: NavigationProps) {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link href="/" className="flex items-center space-x-2">
-              <span className="text-2xl">⚔️</span>
+              <span className="text-2xl" aria-hidden="true">⚔️</span>
               <span className="text-xl font-bold text-gray-800">
                 Cutthroat
               </span>
@@ -43,13 +43,14 @@ export default function Navigation({ className = '' }: NavigationProps) {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={router.pathname === item.href ? "page" : undefined}
                 className={`flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   isActive(item.href)
                     ? 'bg-blue-100 text-blue-700'
                     : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                 }`}
               >
-                <span>{item.icon}</span>
+                <span aria-hidden="true">{item.icon}</span>
                 <span>{item.label}</span>
               </Link>
             ))}
