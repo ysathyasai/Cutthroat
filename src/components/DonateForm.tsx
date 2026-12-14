@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useWallet } from '@meshsdk/react';
-import { Transaction, BlockfrostProvider } from '@meshsdk/core';
+import { Transaction } from '@meshsdk/core';
 
 interface DonateFormProps {
   campaignId?: string;
@@ -39,6 +39,11 @@ export default function DonateForm({
     setSuccess('');
 
     try {
+      if (await wallet.getNetworkId() !== 0) {
+        setError('This demo accepts testnet wallets only. No transaction was created.');
+        return;
+      }
+
       // Convert ADA to Lovelace (1 ADA = 1,000,000 Lovelace)
       const lovelaceAmount = (parseFloat(amount) * 1_000_000).toString();
 
@@ -57,8 +62,8 @@ export default function DonateForm({
       setSuccess(`Donation successful! Transaction hash: ${txHash}`);
       setAmount('');
       setMessage('');
-    } catch (err: any) {
-      setError(err?.message || 'Failed to process donation');
+    } catch {
+      setError('The testnet donation could not be submitted. Check your wallet before retrying.');
     } finally {
       setLoading(false);
     }
@@ -176,10 +181,9 @@ export default function DonateForm({
         <div className="text-sm text-gray-600 bg-gray-50 p-4 rounded-lg">
           <h4 className="font-medium mb-2">Donation Information:</h4>
           <ul className="space-y-1">
-            <li>• Donations are processed on the Cardano blockchain</li>
-            <li>• Transaction fees apply (typically 0.17 ADA)</li>
-            <li>• You'll receive a transaction hash as confirmation</li>
-            <li>• All donations are transparent and verifiable</li>
+            <li>This demo uses Cardano testnet only. Do not use a mainnet wallet.</li>
+            <li>Review the transaction and fees shown by your wallet before approving.</li>
+            <li>A transaction ID indicates submission, not final confirmation.</li>
           </ul>
         </div>
       </div>
