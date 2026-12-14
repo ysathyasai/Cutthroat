@@ -66,7 +66,7 @@ export function generateCampaignNFTMetadata(
 // Create a native script for minting NFTs
 export function createMintingScript(walletAddress: string): {
   nativeScript: NativeScript;
-  forgeScript: ForgeScript;
+  forgeScript: ReturnType<typeof ForgeScript.fromNativeScript>;
   policyId: string;
 } {
   const pubKeyHash = resolvePaymentKeyHash(walletAddress);
