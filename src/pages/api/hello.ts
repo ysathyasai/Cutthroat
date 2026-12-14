@@ -16,11 +16,6 @@ export default function handler(
       endpoints: {
         'GET /api/hello': 'Health check endpoint',
         'POST /api/donation-metadata': 'Upload donation metadata to IPFS',
-        'GET /api/campaigns': 'Get all campaigns',
-        'POST /api/campaigns': 'Create new campaign',
-        'GET /api/campaigns/[id]': 'Get specific campaign',
-        'PUT /api/campaigns/[id]': 'Update campaign',
-        'DELETE /api/campaigns/[id]': 'Delete campaign'
       },
       timestamp: new Date().toISOString()
     });
