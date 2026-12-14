@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Link from 'next/link';
 
 interface Update {
   id: string;
@@ -114,7 +115,7 @@ export default function Updates({ className = '' }: UpdatesProps) {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Campaign Updates</h1>
           <p className="text-gray-600">
-            Stay informed about the latest progress from campaigns you care about
+            These sample posts show what campaign updates can look like. This demo does not publish live updates or collect subscriptions.
           </p>
         </div>
 
@@ -171,56 +172,15 @@ export default function Updates({ className = '' }: UpdatesProps) {
                   </p>
                 </div>
 
-                {/* Update Actions */}
-                <div className="flex items-center justify-between pt-4 border-t border-gray-200">
-                  <div className="flex items-center space-x-4">
-                    <button className="flex items-center space-x-1 text-blue-600 hover:text-blue-800 transition-colors">
-                      <span>👍</span>
-                      <span className="text-sm">Like</span>
-                    </button>
-                    <button className="flex items-center space-x-1 text-blue-600 hover:text-blue-800 transition-colors">
-                      <span>💬</span>
-                      <span className="text-sm">Comment</span>
-                    </button>
-                    <button className="flex items-center space-x-1 text-blue-600 hover:text-blue-800 transition-colors">
-                      <span>📤</span>
-                      <span className="text-sm">Share</span>
-                    </button>
-                  </div>
-                  <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm">
-                    View Campaign
-                  </button>
-                </div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Load More */}
         <div className="mt-8 text-center">
-          <button className="px-6 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
-            Load More Updates
-          </button>
-        </div>
-
-        {/* Subscribe to Updates */}
-        <div className="mt-8 bg-blue-50 rounded-lg p-6">
-          <h3 className="text-lg font-semibold text-blue-900 mb-2">
-            Stay Updated
-          </h3>
-          <p className="text-blue-800 mb-4">
-            Subscribe to receive updates about campaigns you're interested in
-          </p>
-          <div className="flex gap-2">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="flex-1 px-4 py-2 border border-blue-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-            />
-            <button className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">
-              Subscribe
-            </button>
-          </div>
+          <Link href="/campaigns" className="font-medium text-blue-700 underline">
+            Browse campaigns
+          </Link>
         </div>
       </div>
     </div>
