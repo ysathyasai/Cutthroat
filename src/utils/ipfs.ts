@@ -5,7 +5,7 @@ const IPFS_GATEWAY = process.env.NEXT_PUBLIC_IPFS_GATEWAY || 'https://ipfs.io/ip
 const IPFS_API_URL = process.env.NEXT_PUBLIC_IPFS_API_URL || 'https://ipfs.infura.io:5001';
 
 // Initialize IPFS client
-let ipfsClient: any = null;
+let ipfsClient: ReturnType<typeof create> | null = null;
 
 export function getIPFSClient() {
   if (!ipfsClient) {
@@ -41,7 +41,7 @@ export async function uploadToIPFS(file: File): Promise<string | null> {
 }
 
 // Upload JSON data to IPFS
-export async function uploadJSONToIPFS(data: any): Promise<string | null> {
+export async function uploadJSONToIPFS(data: unknown): Promise<string | null> {
   try {
     const client = getIPFSClient();
     if (!client) {
@@ -108,7 +108,7 @@ export async function uploadDonationMetadata(metadata: {
 }
 
 // Fetch data from IPFS
-export async function fetchFromIPFS(hash: string): Promise<any | null> {
+export async function fetchFromIPFS(hash: string): Promise<unknown> {
   try {
     const response = await fetch(getIPFSUrl(hash));
     if (!response.ok) {
