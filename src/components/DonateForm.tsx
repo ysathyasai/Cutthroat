@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { useWallet } from '@meshsdk/react';
 import { Transaction } from '@meshsdk/core';
 
@@ -15,7 +15,7 @@ export default function DonateForm({
 }: DonateFormProps) {
   const { connected, wallet } = useWallet();
   const [amount, setAmount] = useState<string>('');
-  const [message, setMessage] = useState<string>('');
+  const amountId = useId();
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
   const [success, setSuccess] = useState<string>('');
@@ -61,7 +61,6 @@ export default function DonateForm({
 
       setSuccess(`Donation successful! Transaction hash: ${txHash}`);
       setAmount('');
-      setMessage('');
     } catch {
       setError('The testnet donation could not be submitted. Check your wallet before retrying.');
     } finally {
@@ -90,7 +89,7 @@ export default function DonateForm({
       <div className="space-y-6">
         {/* Donation Amount */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor={amountId} className="block text-sm font-medium text-gray-700 mb-2">
             Donation Amount (ADA)
           </label>
           
@@ -109,6 +108,7 @@ export default function DonateForm({
 
           {/* Custom Amount Input */}
           <input
+            id={amountId}
             type="number"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
@@ -116,21 +116,6 @@ export default function DonateForm({
             className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             min="0"
             step="0.1"
-            disabled={!connected}
-          />
-        </div>
-
-        {/* Donation Message */}
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Message (Optional)
-          </label>
-          <textarea
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            placeholder="Leave a message with your donation..."
-            rows={3}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             disabled={!connected}
           />
         </div>
