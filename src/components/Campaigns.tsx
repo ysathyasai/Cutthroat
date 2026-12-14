@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useWallet } from '@meshsdk/react';
+import Link from 'next/link';
 
 interface Campaign {
   id: string;
@@ -17,7 +17,6 @@ interface CampaignsProps {
 }
 
 export default function Campaigns({ className = '' }: CampaignsProps) {
-  const { connected } = useWallet();
   const [campaigns] = useState<Campaign[]>([
     {
       id: '1',
@@ -62,31 +61,15 @@ export default function Campaigns({ className = '' }: CampaignsProps) {
     return Math.min((current / target) * 100, 100);
   };
 
-  const getDaysRemaining = (deadline: string) => {
-    const deadlineDate = new Date(deadline);
-    const today = new Date();
-    const diffTime = deadlineDate.getTime() - today.getTime();
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    return diffDays > 0 ? diffDays : 0;
-  };
-
   return (
     <div className={`p-6 ${className}`}>
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Campaigns</h1>
           <p className="text-gray-600">
-            Discover and support meaningful causes on the Cardano blockchain
+            These sample campaigns demonstrate the layout. The amounts and deadlines are examples, and donations are not accepted through these cards.
           </p>
         </div>
-
-        {!connected && (
-          <div className="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-            <p className="text-yellow-800">
-              Please connect your wallet to participate in campaigns
-            </p>
-          </div>
-        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {campaigns.map((campaign) => (
@@ -130,13 +113,13 @@ export default function Campaigns({ className = '' }: CampaignsProps) {
 
                 <div className="flex justify-between items-center mb-4">
                   <div>
-                    <p className="text-sm text-gray-600">Raised</p>
+                    <p className="text-sm text-gray-600">Sample raised</p>
                     <p className="text-lg font-semibold text-gray-900">
                       {formatCurrency(campaign.currentAmount)}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm text-gray-600">Goal</p>
+                    <p className="text-sm text-gray-600">Sample goal</p>
                     <p className="text-lg font-semibold text-gray-900">
                       {formatCurrency(campaign.targetAmount)}
                     </p>
@@ -145,10 +128,10 @@ export default function Campaigns({ className = '' }: CampaignsProps) {
 
                 <div className="flex justify-between items-center mb-4">
                   <div>
-                    <p className="text-sm text-gray-600">Days Left</p>
-                    <p className="text-lg font-semibold text-gray-900">
-                      {getDaysRemaining(campaign.deadline)}
-                    </p>
+                    <p className="text-sm text-gray-600">Sample deadline</p>
+                    <time dateTime={campaign.deadline} className="text-lg font-semibold text-gray-900">
+                      {campaign.deadline}
+                    </time>
                   </div>
                   <div className="text-right">
                     <p className="text-sm text-gray-600">Creator</p>
@@ -158,25 +141,15 @@ export default function Campaigns({ className = '' }: CampaignsProps) {
                   </div>
                 </div>
 
-                <button
-                  className={`w-full py-2 px-4 rounded-md font-medium transition-colors ${
-                    connected
-                      ? 'bg-blue-600 text-white hover:bg-blue-700'
-                      : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                  }`}
-                  disabled={!connected}
-                >
-                  {connected ? 'Donate Now' : 'Connect Wallet to Donate'}
-                </button>
               </div>
             </div>
           ))}
         </div>
 
         <div className="mt-8 text-center">
-          <button className="px-6 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
-            Load More Campaigns
-          </button>
+          <Link href="/updates" className="font-medium text-blue-700 underline">
+            Read sample updates
+          </Link>
         </div>
       </div>
     </div>
