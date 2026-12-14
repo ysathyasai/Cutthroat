@@ -1,39 +1,23 @@
-import React, { useState, useEffect } from 'react';
-import { useWallet, useAssets, useLovelace } from '@meshsdk/react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useWallet, useLovelace } from '@meshsdk/react';
 
 interface DashboardProps {
   className?: string;
 }
 
+type ConnectedWallet = NonNullable<ReturnType<typeof useWallet>['wallet']>;
+type WalletAssets = Awaited<ReturnType<ConnectedWallet['getAssets']>>;
+
+interface AssetSnapshot {
+  wallet: ConnectedWallet;
+  assets: WalletAssets;
+  loading: boolean;
+  error: string;
+}
+
 export default function Dashboard({ className = '' }: DashboardProps) {
   const { connected, wallet } = useWallet();
-  const assets = useAssets();
-  const lovelace = useLovelace();
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string>('');
-
-  const getAssets = async () => {
-    if (wallet) {
-      setLoading(true);
-      setError('');
-      try {
-        const _assets = await wallet.getAssets();
-        console.log('Wallet assets:', _assets);
-      } catch (err: any) {
-        setError(err?.message || 'Failed to fetch assets');
-      } finally {
-        setLoading(false);
-      }
-    }
-  };
-
-  useEffect(() => {
-    if (connected) {
-      getAssets();
-    }
-  }, [connected]);
-
-  if (!connected) {
+  if (!connected || !wallet) {
     return (
       <div className={`p-6 bg-gray-50 rounded-lg ${className}`}>
         <p className="text-gray-600 text-center">
@@ -42,6 +26,52 @@ export default function Dashboard({ className = '' }: DashboardProps) {
       </div>
     );
   }
+  return <ConnectedDashboard wallet={wallet} className={className} />;
+}
+
+function ConnectedDashboard({ wallet, className }: {
+  wallet: ConnectedWallet;
+  className: string;
+}) {
+  const lovelace = useLovelace();
+  const [snapshot, setSnapshot] = useState<AssetSnapshot>();
+  const request = useRef(0);
+  const current = snapshot?.wallet === wallet ? snapshot : undefined;
+  const { assets = [], loading = true, error = '' } = current ?? {};
+
+  const getAssets = useCallback(async () => {
+    const id = ++request.current;
+    setSnapshot(previous => ({
+      wallet,
+      assets: previous?.wallet === wallet ? previous.assets : [],
+      loading: true,
+      error: '',
+    }));
+    try {
+      const assets = await wallet.getAssets();
+      if (id === request.current) {
+        setSnapshot({ wallet, assets, loading: false, error: '' });
+      }
+    } catch {
+      if (id === request.current) {
+        setSnapshot(previous => ({
+          wallet,
+          assets: previous?.wallet === wallet ? previous.assets : [],
+          loading: false,
+          error: 'Could not refresh assets. Try again.',
+        }));
+      }
+    }
+  }, [wallet]);
+
+  const invalidateRequest = useCallback(() => {
+    request.current++;
+  }, []);
+
+  useEffect(() => {
+    void getAssets();
+    return invalidateRequest;
+  }, [getAssets, invalidateRequest]);
 
   return (
     <div className={`p-6 bg-white rounded-lg shadow-md ${className}`}>
@@ -75,7 +105,7 @@ export default function Dashboard({ className = '' }: DashboardProps) {
         )}
 
         <div className="bg-gray-50 rounded-lg p-4">
-          {!assets || assets.length === 0 ? (
+          {assets.length === 0 ? (
             <p className="text-gray-600 text-center">No assets found</p>
           ) : (
             <div className="space-y-2">
@@ -116,7 +146,7 @@ export default function Dashboard({ className = '' }: DashboardProps) {
           </p>
           <p>
             <span className="font-medium">Total Assets:</span>{' '}
-            {assets ? assets.length : 0}
+            {assets.length}
           </p>
         </div>
       </div>
