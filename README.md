@@ -11,7 +11,7 @@
 [![Cardano](https://img.shields.io/badge/Cardano-Blockchain-blue?style=flat-square&logo=cardano)](https://cardano.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 
-[🚀 Live Demo](#-live-project-link) • [📖 Documentation](#-features) • [🤝 Contributing](#-contributing) • [📄 LICENSE](#-license)
+[🚀 Run locally](#-quick-start) • [📖 Documentation](#-features) • [🤝 Contributing](#-contributing) • [📄 LICENSE](#-license)
 
 </div>
 
@@ -225,9 +225,9 @@ Project screenshots are available in the [`Screenshots/`](./Screenshots/) folder
 
 ---
 
-## 🌐 Live Project Link
+## 🌐 Demo Availability
 
-**🚀 Deployed Application**: [Cutthroat Project Deploy](https://project1569013.netlify.app)
+The previous hosted demo is unavailable. Use the [local quick start](#-quick-start) to run the prototype, or browse the [project screenshots](./Screenshots/) without setting anything up.
 
 ---
 
