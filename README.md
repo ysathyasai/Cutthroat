@@ -50,55 +50,20 @@ Cutthroat addresses these problems by:
 
 ## 🚀 Quick Start
 
-### Prerequisites
+To inspect the demo locally, install a supported Node.js LTS release and npm.
+From the repository root:
 
-Before you begin, ensure you have the following installed:
+```bash
+npm ci
+npm run dev -- --hostname 127.0.0.1
+```
 
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
-- A Cardano wallet (Yoroi, Nami, or Eternl)
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Use
+[`GET /api/hello`](http://127.0.0.1:3000/api/hello) to check that the local
+server responds. That endpoint does not verify wallet, blockchain, or storage access.
 
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/ysathyasai/Cutthroat.git
-   ```
-
-2. **Navigate to the project directory**
-   ```bash
-   cd Cutthroat
-   ```
-
-3. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-4. **Set up environment variables**
-   ```bash
-   cp .env.example .env.local
-   ```
-   
-   Edit `.env.local` with your configuration:
-   ```env
-   # Blockfrost API Configuration
-   NEXT_PUBLIC_BLOCKFROST_API_KEY=your_blockfrost_api_key_here
-   NEXT_PUBLIC_NETWORK=testnet
-   
-   # IPFS Configuration
-   NEXT_PUBLIC_IPFS_GATEWAY=https://ipfs.io/ipfs/
-   NEXT_PUBLIC_IPFS_API_URL=https://ipfs.infura.io:5001
-   ```
-
-5. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-6. **Open your browser**
-   
-   Navigate to [http://localhost:3000](http://localhost:3000) to see the application running!
+You do not need a wallet, a seed phrase, or an environment file for this server
+check. This checkout does not include an `.env.example`.
 
 ---
 
@@ -206,40 +171,13 @@ Cutthroat/
 
 ## 🔧 Configuration
 
-### Environment Variables
+For local UI and server checks, leave provider credentials unset. This prototype
+reads some settings through `NEXT_PUBLIC_*`, which Next.js can include in browser
+code. Do not put private API credentials or wallet recovery phrases in those
+settings, in the repository, or in the demo.
 
-Create a `.env.local` file in the root directory:
-
-```env
-# Blockfrost API Configuration
-NEXT_PUBLIC_BLOCKFROST_API_KEY=your_blockfrost_api_key_here
-NEXT_PUBLIC_NETWORK=testnet
-
-# IPFS Configuration
-NEXT_PUBLIC_IPFS_GATEWAY=https://ipfs.io/ipfs/
-NEXT_PUBLIC_IPFS_API_URL=https://ipfs.infura.io:5001
-NEXT_PUBLIC_IPFS_AUTH=
-
-# Wallet Configuration (for development/testing)
-MNEMONIC=your_wallet_mnemonic_here
-
-# Application Configuration
-NEXT_PUBLIC_APP_NAME=Cutthroat
-NEXT_PUBLIC_APP_DESCRIPTION=A decentralized platform for transparent donations on Cardano
-```
-
-### Getting API Keys
-
-1. **Blockfrost API Key**:
-   - Visit [Blockfrost](https://blockfrost.io/)
-   - Sign up for a free account
-   - Create a new project
-   - Copy your API key
-
-2. **IPFS Configuration**:
-   - Use public IPFS gateways (no key required)
-   - Or set up your own IPFS node
-   - Configure Infura IPFS for production
+Wallet signing, blockchain writes, and IPFS uploads are outside the quick-start
+check. Do not use a funded wallet or real donations to smoke-test the prototype.
 
 ---
 
@@ -390,16 +328,13 @@ We welcome contributions! Here's how you can help:
 
 **Build Errors**
 ```bash
-# Clear node_modules and reinstall
-rm -rf node_modules package-lock.json
-npm install
+# Reinstall the locked dependency versions
+npm ci
 ```
 
 **Environment Variables**
 ```bash
-# Ensure all required variables are set
-# Check .env.local file exists
-# Verify API key validity
+# For the local smoke check, leave provider credentials unset.
 ```
 
 ---
