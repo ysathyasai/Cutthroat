@@ -28,7 +28,7 @@ export default function Navigation({ className = '' }: NavigationProps) {
   return (
     <nav className={`bg-white shadow-md border-b ${className}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
+        <div className="flex flex-wrap items-center justify-between gap-y-2 py-2 sm:min-h-16">
           <div className="flex items-center">
             <Link href="/" className="flex items-center space-x-2">
               <span className="text-2xl" aria-hidden="true">⚔️</span>
@@ -38,13 +38,13 @@ export default function Navigation({ className = '' }: NavigationProps) {
             </Link>
           </div>
 
-          <div className="flex items-center space-x-8">
+          <div className="order-last flex w-full flex-wrap items-center gap-1 sm:order-none sm:w-auto sm:gap-4">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={router.pathname === item.href ? "page" : undefined}
-                className={`flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                className={`flex min-h-11 items-center space-x-1 rounded-md px-2 py-2 sm:px-3 text-sm font-medium transition-colors ${
                   isActive(item.href)
                     ? 'bg-blue-100 text-blue-700'
                     : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
